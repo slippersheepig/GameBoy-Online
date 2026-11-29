@@ -2,9 +2,16 @@
 <html lang="zh-CN">
   <head>
     <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <meta name="color-scheme" content="dark">
+    <meta name="theme-color" content="#111317">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="GameBoy">
+    <meta name="mobile-web-app-capable" content="yes">
     <title>GameBoy Online (Pocket)</title>
     <link rel="icon" type="image/png" href="images/128.png">
+    <link rel="apple-touch-icon" href="images/128.png">
     <link rel="stylesheet" href="css/mobile.css">
   </head>
   <body>
@@ -77,7 +84,7 @@
           <a href="index.html" class="mini-btn" title="返回桌面窗口模式">🖥️ 经典桌面模式</a>
         </div>
       </div>
-      <input type="file" id="local_rom_input" accept=".gb,.gbc" style="position: absolute; left: -9999px; opacity: 0; width: 1px; height: 1px;" />
+      <input type="file" id="local_rom_input" accept=".gb,.gbc" />
     </div>
     <script src="js/other/base64.js"></script>
     <script src="js/other/json2.js"></script>
