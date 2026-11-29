@@ -1,17 +1,57 @@
-html,
-body {
+html {
   margin: 0;
   padding: 0;
   width: 100%;
+  min-height: 100%;
+  background-color: #111317;
+  color-scheme: dark;
+  overflow-x: hidden;
+  overflow-x: clip;
+  overscroll-behavior-y: none;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  margin: 0;
+  padding-top: max(10px, env(safe-area-inset-top, 0px));
+  padding-right: max(8px, env(safe-area-inset-right, 0px));
+  padding-bottom: max(10px, env(safe-area-inset-bottom, 0px));
+  padding-left: max(8px, env(safe-area-inset-left, 0px));
+  width: 100%;
   min-height: 100vh;
-  background: radial-gradient(circle at 50% 35%, #2a2e38 0%, #111317 100%);
+  min-height: 100dvh;
+  background-color: #111317;
+  background-image:
+    linear-gradient(
+      180deg,
+      #111317 0%,
+      rgba(17, 19, 23, 0) 64px,
+      rgba(17, 19, 23, 0) calc(100% - 64px),
+      #111317 100%
+    ),
+    radial-gradient(circle at 50% 35%, #2a2e38 0%, #111317 100%);
+  background-repeat: no-repeat;
   font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   display: flex;
-  justify-content: center;
-  align-items: center;
+  flex-direction: column;
   box-sizing: border-box;
-  overflow-x: hidden;
-  overflow-y: auto;
+  overscroll-behavior-y: none;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  -webkit-touch-callout: none;
+}
+
+/* Legacy iOS Safari (< 15.4) fallback before dvh support */
+@supports (-webkit-touch-callout: none) and (not (min-height: 100dvh)) {
+  html {
+    height: -webkit-fill-available;
+  }
+
+  body {
+    min-height: -webkit-fill-available;
+  }
 }
 
 #gameboy_container {
@@ -19,12 +59,14 @@ body {
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  padding: 10px 8px;
+  margin: auto;
+  padding: 0;
   box-sizing: border-box;
   max-width: 100%;
 }
 
 #gameboy_shell {
+  --gb-scale: 1;
   position: relative;
   width: 360px;
   height: 600px;
@@ -40,7 +82,14 @@ body {
   box-sizing: border-box;
   user-select: none;
   -webkit-user-select: none;
+  -webkit-touch-callout: none;
+  touch-action: pan-y;
   overflow: hidden;
+  transform: scale(var(--gb-scale));
+  transform-origin: center top;
+  margin-bottom: calc((var(--gb-scale) - 1) * 600px);
+  margin-left: calc((var(--gb-scale) - 1) * 180px);
+  margin-right: calc((var(--gb-scale) - 1) * 180px);
   transition: transform 0.2s ease;
 }
 
@@ -373,7 +422,7 @@ body {
   color: rgba(15, 20, 18, 0.8);
   text-shadow: 0 1px 0 rgba(255, 255, 255, 0.34);
   cursor: pointer;
-  touch-action: manipulation;
+  touch-action: none;
 }
 
 .round_button {
@@ -458,6 +507,10 @@ body {
   height: 56px;
   opacity: 0.7;
   cursor: pointer;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-user-drag: none;
+  -webkit-touch-callout: none;
   transition: opacity 0.2s, transform 0.1s;
 }
 
@@ -479,6 +532,10 @@ body {
   font-size: 11px;
   text-align: center;
   max-width: 500px;
+  width: fit-content;
+  box-sizing: border-box;
+  user-select: none;
+  -webkit-user-select: none;
   box-shadow: 0 4px 15px rgba(0, 0, 0, 0.4);
 }
 
@@ -535,20 +592,34 @@ body {
   border-color: rgba(255, 255, 255, 0.35);
 }
 
-/* Responsive Scaling for mobile & short viewports */
-@media (max-width: 440px) {
-  body {
-    padding: 8px 4px;
-  }
+#local_rom_input {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+  opacity: 0;
+  pointer-events: none;
+}
 
-  #gameboy_container {
-    padding: 0;
+/* Responsive Scaling for mobile & short viewports */
+@media (max-width: 480px) {
+  body {
+    padding-top: max(8px, env(safe-area-inset-top, 0px));
+    padding-right: max(4px, env(safe-area-inset-right, 0px));
+    padding-bottom: max(8px, env(safe-area-inset-bottom, 0px));
+    padding-left: max(4px, env(safe-area-inset-left, 0px));
   }
 
   #gameboy_shell {
-    transform: scale(0.92);
-    transform-origin: center top;
-    margin-bottom: -48px;
+    --gb-scale: 0.92;
   }
 
   .hint-keys-row {
@@ -558,8 +629,7 @@ body {
   #keyboard_hints {
     margin-top: 10px;
     padding: 6px 10px;
-    max-width: calc(100vw - 16px);
-    box-sizing: border-box;
+    max-width: 100%;
   }
 
   .status-row {
@@ -570,31 +640,36 @@ body {
   }
 }
 
-@media (max-width: 360px) {
+@media (max-height: 720px) {
   #gameboy_shell {
-    transform: scale(0.84);
-    transform-origin: center top;
-    margin-bottom: -96px;
-  }
-}
-
-@media (max-width: 320px) {
-  #gameboy_shell {
-    transform: scale(0.74);
-    transform-origin: center top;
-    margin-bottom: -156px;
-  }
-}
-
-@media (max-height: 700px) and (min-width: 441px) {
-  #gameboy_shell {
-    transform: scale(0.86);
-    transform-origin: center top;
-    margin-bottom: -84px;
+    --gb-scale: 0.86;
   }
 
   #keyboard_hints {
     margin-top: 8px;
-    padding: 5px 12px;
+    padding: 5px 10px;
+  }
+}
+
+@media (max-width: 360px) {
+  #gameboy_shell {
+    --gb-scale: 0.84;
+  }
+}
+
+@media (max-height: 640px) {
+  #gameboy_shell {
+    --gb-scale: 0.78;
+  }
+
+  #keyboard_hints {
+    margin-top: 6px;
+    padding: 4px 8px;
+  }
+}
+
+@media (max-width: 320px), (max-height: 570px) {
+  #gameboy_shell {
+    --gb-scale: 0.74;
   }
 }
