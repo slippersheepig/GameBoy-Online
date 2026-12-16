@@ -393,7 +393,6 @@ function windowingInitialize() {
       autoSave();
     }
   });
-  window.onunload = autoSave;
 
   ("MozActivity" in window ? loadViaMozActivity : loadViaXHR)();
 }
