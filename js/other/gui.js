@@ -566,16 +566,17 @@ function popupStorageDialog(keyName) {
   subContainer.id = "storagePopupMasterContainer";
   parentContainer.appendChild(subContainer);
   var downloadDiv = document.createElement("div");
+  var downloadDiv2;
   downloadDiv.id = "storagePopupDownload";
   if (keyName.substring(0, 9) == "B64_SRAM_") {
-    var downloadDiv2 = document.createElement("div");
+    downloadDiv2 = document.createElement("div");
     downloadDiv2.id = "storagePopupDownloadRAW";
     downloadDiv2.appendChild(outputLocalStorageLink("以RAW格式下载存档。", findValue(keyName), keyName));
     subContainer.appendChild(downloadDiv2);
     downloadDiv.appendChild(outputLocalStorageLink("以模拟器格式下载存档。", base64(generateBlob(keyName.substring(4), base64_decode(findValue(keyName)))), keyName));
   }
   else if (keyName.substring(0, 5) == "SRAM_") {
-    var downloadDiv2 = document.createElement("div");
+    downloadDiv2 = document.createElement("div");
     downloadDiv2.id = "storagePopupDownloadRAW";
     downloadDiv2.appendChild(outputLocalStorageLink("以RAW格式下载存档。", base64(convertToBinary(findValue(keyName))), keyName));
     subContainer.appendChild(downloadDiv2);
