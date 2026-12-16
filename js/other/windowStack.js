@@ -28,25 +28,6 @@ windowStack.prototype.bringToFront = function () {
   }
   this.hadFocus = true;
 };
-windowStack.prototype.syncBannerPosition = function () {
-  if (this.domObject.id === "GameBoy") {
-    var banner = document.getElementById("mobile_mode_banner");
-    if (banner) {
-      var docWidth = document.documentElement.clientWidth || window.innerWidth || 0;
-      var gbTop = parseInt(this.domObject.style.top, 10) || 0;
-      var gbLeft = parseInt(this.domObject.style.left, 10) || 0;
-      var bannerHeight = banner.offsetHeight || 52;
-      var bannerWidth = banner.offsetWidth || 340;
-      var centerX = gbLeft + Math.round(this.domObject.offsetWidth / 2);
-      if (docWidth > bannerWidth + 16) {
-        var halfBanner = Math.ceil(bannerWidth / 2);
-        centerX = Math.min(Math.max(centerX, halfBanner + 8), docWidth - halfBanner - 8);
-      }
-      banner.style.top = Math.max(gbTop - bannerHeight - 12, 8) + "px";
-      banner.style.left = centerX + "px";
-    }
-  }
-};
 windowStack.prototype.registerMouseEvents = function () {
   if (!this.hookedMouse) {
     this.hookedMouse = true;
@@ -118,13 +99,11 @@ windowStack.prototype.drag = function (event) {
       if (this.getStyleFloatOf("min-width", "minWidth") <= newWidth && this.getStyleFloatOf("min-height", "minHeight") <= newHeight && ((this.getStyleFloatOf("max-width", "maxWidth") >= newWidth || this.getStyleFloatOf("max-width", "maxWidth") == 0) && (this.getStyleFloatOf("max-height", "maxHeight") >= newHeight || this.getStyleFloatOf("max-height", "maxHeight") == 0))) {
         this.domObject.style.width = newWidth + "px";
         this.domObject.style.height = newHeight + "px";
-        this.syncBannerPosition();
       }
     }
     else if (!this.mousedInsideWindow) {
       this.domObject.style.left = this.lastLeft + "px";
       this.domObject.style.top = this.lastTop + "px";
-      this.syncBannerPosition();
     }
     this.coordDiffLeft = this.leftLast = event.clientX;
     this.coordDiffTop = this.topLast = event.clientY;
@@ -147,11 +126,8 @@ windowStack.prototype.center = function () {
   this.domObject.style.left = Math.max(Math.round(((docWidth - this.domObject.offsetWidth) / 2) + docLeft), 8) + "px";
   if (this.domObject.id === "GameBoy") {
     var controls = document.getElementById("gb-virtual-controls");
-    var banner = document.getElementById("mobile_mode_banner");
     var extraBottom = controls ? ((controls.offsetHeight || 198) + 8) : 0;
-    var extraTop = banner ? ((banner.offsetHeight || 52) + 12) : 0;
-    this.domObject.style.top = Math.max(Math.round(((docHeight - this.domObject.offsetHeight - extraBottom + extraTop) / 2) + docTop), extraTop + 8) + "px";
-    this.syncBannerPosition();
+    this.domObject.style.top = Math.max(Math.round(((docHeight - this.domObject.offsetHeight - extraBottom) / 2) + docTop), 8) + "px";
   }
   else {
     this.domObject.style.top = Math.max(Math.round(((docHeight - this.domObject.offsetHeight) / 2) + docTop), 24) + "px";
