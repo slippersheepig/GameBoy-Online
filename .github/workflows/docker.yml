@@ -7,6 +7,11 @@ on:
   push:
     branches: ["master"]
 
+# 同一时刻只保留一组构建；nginx 更新会同时触发 push 与 repository_dispatch，避免重复构建
+concurrency:
+  group: docker-${{ github.ref }}
+  cancel-in-progress: false
+
 env:
   IMAGE_NAME: gameboy
 
